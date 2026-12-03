@@ -36,7 +36,7 @@
     <h1>Case studies</h1>
     <p>Live products I tested, and the testing tools and research I built. Each one covers the context, what I did, and what I found.</p>
   </div>
-  <div class="filters" role="group" aria-label="Filter projects"><button class="filter" aria-pressed="true" data-f="all">All<span class="n">11</span></button><button class="filter" aria-pressed="false" data-f="tested">Products I tested<span class="n">5</span></button><button class="filter" aria-pressed="false" data-f="built">Tools I built<span class="n">5</span></button><button class="filter" aria-pressed="false" data-f="research">Research<span class="n">1</span></button></div>
+  <div class="filters" role="group" aria-label="Filter projects"><button class="filter" aria-pressed="true" data-f="all">All<span class="n">12</span></button><button class="filter" aria-pressed="false" data-f="tested">Products I tested<span class="n">5</span></button><button class="filter" aria-pressed="false" data-f="built">Tools I built<span class="n">6</span></button><button class="filter" aria-pressed="false" data-f="research">Research<span class="n">1</span></button></div>
   <div class="cs-grid">
     <h2 class="sr-only">Case studies</h2>
     <article class="cs" id="ads" data-cat="tested">
@@ -102,6 +102,19 @@
       </dl>
       <div class="skill-list"><span class="skill">Test planning</span><span class="skill">API testing</span><span class="skill">Boundary testing</span><span class="skill">Bug reporting</span></div>
       <div class="cs-links"><a href="artifacts.html">Test plan ↗</a></div>
+    </article>
+    <article class="cs" id="lensit" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Co-built · Wandercoil · Oct – Nov 2026</span><span class="verdict v-pass">Shipped v0.2.10</span></div>
+      <h3>Lens It</h3>
+      <p class="lede">Guests at an event find every photo they are in with one selfie, matched offline on the photographer&rsquo;s laptop.</p>
+      <div class="metric-row"><div class="metric"><b>Offline</b><span>no internet at the venue</span></div><div class="metric"><b>72 h</b><span>face data deletes itself (default)</span></div><div class="metric"><b>19</b><span>tests on every push</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Finding yourself in event photos usually means scrolling through hundreds of them, or uploading your face to someone else&rsquo;s server.</dd>
+        <dt>Approach</dt><dd>The photographer indexes the shoot on a laptop with open-source face models (YuNet and SFace). Guests scan a QR code on the venue Wi-Fi and take a selfie. Selfies are matched in memory and never saved. I built the app, the website and the Windows release pipeline; a teammate built the Paystack payments.</dd>
+        <dt>Result</dt><dd>Released as a Windows app that runs on CPU. I audited it and <strong>fixed the security findings</strong>: pinned packages, upload and search limits, and a setup guard. I also wrote an accuracy test (in review) that reports wrong matches <strong>per self-described group</strong>.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Python</span><span class="skill">Face recognition</span><span class="skill">Pytest</span><span class="skill">GitHub Actions</span><span class="skill">Privacy by design</span><span class="skill">Security audit</span></div>
+      <div class="cs-links"><a href="https://wandercoil.github.io/lensit/" target="_blank" rel="noopener">Website ↗</a><a href="https://github.com/Wandercoil/wandercoil.github.io/releases/latest" target="_blank" rel="noopener">Download ↗</a><span class="locked">🔒 Source private</span></div>
     </article>
     <article class="cs" id="kane-fairness" data-cat="built">
       <div class="cs-top"><span class="cs-kind">Research tool · Nov 2026</span><span class="verdict v-fail">Bias detected</span></div>
