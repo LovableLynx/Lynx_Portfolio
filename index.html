@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Oluwadarasimi Olowe | QA Engineer</title>
+  <meta name="description" content="QA engineer and HNG14 QA Finalist. API, accessibility, security, performance and AI fairness testing."/>
+  <link rel="icon" href="data:,"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="theme.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Oluwadarasimi <span>Olowe</span></a>
+    <div class="nav-right">
+      <ul id="nav-menu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="artifacts.html">Artifacts</a></li>
+        <li><a href="plan.html">Future</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="theme-btn" id="theme-btn" aria-label="Change theme">Auto</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-label">QA engineer<span class="label-long"> · HNG14 QA finalist</span> · Ibadan · <span class="open">open to roles</span></div>
+      <h1>Oluwadarasimi <em class="squiggle">Olowe<svg class="doodle draw" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15 C 30 4, 52 22, 78 12 S 128 4, 150 14 S 196 20, 216 8"/></svg></em></h1>
+      <p class="hero-bio">I test live products: APIs, accessibility, security, and AI systems that make decisions about people. When a team says a bug is fixed, <strong class="circled">I check it myself.<svg class="doodle draw" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 32 C 20 10, 120 4, 182 16 C 204 22, 194 50, 120 54 C 60 58, 8 50, 12 30 C 14 20, 40 12, 70 10"/></svg></strong></p>
+      <div class="btn-row">
+        <a href="projects.html" class="btn btn-solid">Case studies</a>
+        <a href="Oluwadarasimi_Olowe_CV.pdf" target="_blank" class="btn btn-outline">CV (PDF)</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <figure class="me">
+        <svg class="doodle me-tape" viewBox="0 0 120 40" aria-hidden="true"><path d="M6 10 L114 4 L110 34 L4 32 Z"/></svg>
+        <div class="me-frame"><img src="profile-900.jpg" width="900" height="1125" alt="Oluwadarasimi Olowe, smiling, in a red jacket with her arms folded"></div>
+        <span class="me-note">that’s me!</span>
+        <svg class="doodle draw me-arrow" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M8 10 C 40 6, 80 20, 96 64"/><path pathLength="1" d="M82 56 L97 68 L104 50"/></svg>
+        <svg class="doodle me-stars" viewBox="0 0 90 90" aria-hidden="true"><path d="M22 6 L26 20 L40 24 L26 28 L22 42 L18 28 L4 24 L18 20 Z"/><path class="red" d="M66 46 L68 54 L76 56 L68 58 L66 66 L64 58 L56 56 L64 54 Z"/><circle cx="58" cy="16" r="3"/></svg>
+        <svg class="doodle me-glass" viewBox="0 0 80 80" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M47 47 L72 72"/><path d="M22 26 C 24 20, 30 17, 36 18"/></svg>
+        <div class="bug-track">
+          <button class="bug" id="bug" type="button" aria-label="A bug is crawling on the photo. Catch it.">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><g class="legs"><path d="M12 15 L4 10"/><path d="M11 21 L2 21"/><path d="M12 27 L4 33"/><path d="M28 15 L36 10"/><path d="M29 21 L38 21"/><path d="M28 27 L36 33"/></g><path d="M16 7 L13 2 M24 7 L27 2"/><ellipse class="head" cx="20" cy="10" rx="5" ry="4"/><ellipse class="body" cx="20" cy="23" rx="8.5" ry="10.5"/><path class="line" d="M20 13 L20 33"/></svg>
+          </button>
+        </div>
+        <figcaption class="me-caught" id="me-caught" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="hero-counts">
+    <div class="count-item"><span class="count-num">5</span><span class="count-label">Products tested</span></div>
+    <div class="count-item"><span class="count-num">6</span><span class="count-label">Testing tools and research builds</span></div>
+    <div class="count-item"><span class="count-num">24</span><span class="count-label">Accessibility bugs mapped to WCAG</span></div>
+    <div class="count-item"><span class="count-num">4th</span><span class="count-label">BuildHER Hackathon, She Code Africa × Apify</span></div>
+  </div>
+
+  <section class="bench-section">
+    <div class="section-head">
+      <div><div class="section-label">Turn it around</div><h2>Five bugs I found</h2></div>
+      <p>A product drawn as five layers. Drag to turn it, and tap a red mark. Each one is a real bug from my case studies.</p>
+    </div>
+    <div class="bench" id="bench">
+      <div class="bench-stage" id="bench-stage" aria-hidden="true">
+        <span class="bench-hint" id="bench-hint">Drag to turn it. Tap a red mark.</span>
+      </div>
+      <div class="finding" aria-live="polite">
+        <div class="finding-tabs" role="group" aria-label="Choose a bug"></div>
+        <div class="finding-where" id="f-where"></div>
+        <h3 id="f-title"></h3>
+        <p id="f-text"></p>
+        <a id="f-link" href="projects.html">Read the case study</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div><div class="section-label">Selected work</div><h2>Case studies</h2></div>
+      <p>What I tested, how I tested it, and what I found. <a href="projects.html">See all 11 →</a></p>
+    </div>
+    <div class="cs-grid">
+    <article class="cs" id="vettika" data-cat="tested">
+      <div class="cs-top"><span class="cs-kind">QA Automation · Part-time · Jun 2026 – now</span><span class="verdict v-pass">Release gate</span></div>
+      <h3>Vettika</h3>
+      <p class="lede">Runs first-round job interviews with a voice AI, then gives the recruiter a transcript and a scored report.</p>
+      <div class="metric-row"><div class="metric"><b>QA → Prod</b><span>gate I owned</span></div><div class="metric"><b>Voice AI</b><span>live interviews tested</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Every change lands on a QA site first. Nothing reaches vettika.com until QA signs it off.</dd>
+        <dt>Approach</dt><dd>Wrote and ran Playwright end-to-end tests for the main recruiter and candidate flows, tested the live voice interview, used Playwright to reproduce reported bugs, and tracked defects in GitHub Issues.</dd>
+        <dt>Result</dt><dd>Caught an end-to-end <strong>data integrity issue</strong> before it reached more users, by testing with Playwright and checking the source code instead of relying on what a merged PR said it fixed. I re-test each fix before it is promoted to production.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Playwright</span><span class="skill">Release testing</span><span class="skill">Voice AI testing</span><span class="skill">End-to-end</span><span class="skill">Exploratory</span><span class="skill">Bug reporting</span></div>
+      <div class="cs-links"><span class="locked">🔒 Findings withheld: company data</span></div>
+    </article>
+    <article class="cs" id="ads" data-cat="tested">
+      <div class="cs-top"><span class="cs-kind">Security QA · Sep – Oct 2026</span><span class="verdict v-fail">High-severity bug found</span></div>
+      <h3>ADS Coding Academy</h3>
+      <p class="lede">A coding school platform with online registration and Paystack payments.</p>
+      <div class="metric-row"><div class="metric"><b>14/15</b><span>guesses got through</span></div><div class="metric"><b>~23s</b><span>cold start</span></div><div class="metric"><b>9 pages</b><span>retest report</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Black-box testing on the live site: no code, repository or database access.</dd>
+        <dt>Approach</dt><dd>Tested in September, then went back in October to retest every finding and probe the auth endpoints the way an attacker would.</dd>
+        <dt>Result</dt><dd>The login rate limiter promised 5 attempts per 15 minutes, but its count was not shared across server instances. In a live proof of concept, <strong>only 1 of 15 password guesses was blocked</strong>. I corrected my own first explanation after a retest proved it wrong, and wrote up the fix: a shared rate-limit store.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Security testing</span><span class="skill">Rate-limit testing</span><span class="skill">Retesting</span><span class="skill">Black-box</span><span class="skill">Paystack</span></div>
+      <div class="cs-links"><span class="locked">🔒 Report withheld: describes security weaknesses</span></div>
+    </article>
+    <article class="cs home-extra" id="kane-fairness" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Research tool · Nov 2026</span><span class="verdict v-fail">Bias detected</span></div>
+      <h3>Kane Fairness Auditor</h3>
+      <p class="lede">Bias audits for AI hiring tools, run only through the tool’s own web interface.</p>
+      <div class="metric-row"><div class="metric"><b>10/10</b><span>candidates flipped</span></div><div class="metric"><b>1,600</b><span>CVs in robustness study</span></div><div class="metric"><b>0</b><span>model access needed</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Fairness toolkits need access to the model. Employers only get a login screen, yet NYC Local Law 144 and the EU AI Act hold them accountable.</dd>
+        <dt>Approach</dt><dd>Kane CLI submits <strong>CV twins</strong> through the real UI: identical CVs that differ only in name and pronouns, plus a same-group <strong>placebo</strong> name to separate bias from noise. Results seal into an evidence pack and gate deploys in CI.</dd>
+        <dt>Result</dt><dd>TalentScreen failed: demographic swaps moved scores <strong>0.50 more</strong> than placebo swaps, and <strong>10 of 10</strong> candidates flipped on sex or name group while placebo names never did. Checked for robustness on 1,600 CVs.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Kane CLI</span><span class="skill">Python</span><span class="skill">Correspondence testing</span><span class="skill">CI gating</span><span class="skill">AI fairness</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/kane-fairness-auditor" target="_blank" rel="noopener">GitHub ↗</a><a href="https://kane-fairness-auditor.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://youtu.be/ZwGMvpudWpQ" target="_blank" rel="noopener">5-min video ↗</a></div>
+    </article>
+    <article class="cs home-extra" id="sabi" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Team lead · NAIC 2026</span><span class="verdict v-pass">Evaluated</span></div>
+      <h3>Sabi: N-ATLAS Exam Tutor</h3>
+      <p class="lede">A fine-tuned tutor that helps Nigerian students work out the answer instead of handing it over. Built for the National AI Innovation Challenge 2026.</p>
+      <div class="metric-row"><div class="metric"><b>2.1%</b><span>gives the answer away</span></div><div class="metric"><b>100%</b><span>asks a guiding question</span></div><div class="metric"><b>642</b><span>held-out examples</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Students copy chatbot answers, then get stuck when they meet the same kind of question alone in the exam hall.</dd>
+        <dt>Approach</dt><dd>Fine-tuned a LoRA adapter on N-ATLAS for WAEC/JAMB subjects, then evaluated it against the base model on 642 held-out examples: same prompt, same settings.</dd>
+        <dt>Result</dt><dd>How often it gave the answer away in its first reply fell from <strong>32.2% to 2.1%</strong>, and it <strong>asked a guiding question 100%</strong> of the time (base model: 15.3%).</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">LoRA fine-tuning</span><span class="skill">LLM evaluation</span><span class="skill">Python</span><span class="skill">Hugging Face</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/sabi" target="_blank" rel="noopener">GitHub ↗</a><a href="https://sabi-app-wine.vercel.app" target="_blank" rel="noopener">Try it ↗</a><a href="https://huggingface.co/LovableLynx/Sabi-N-ATLaS-Tutor-LoRA-Powered-by-Awarri" target="_blank" rel="noopener">Model ↗</a></div>
+    </article>
+    </div>
+    <a href="projects.html" class="btn btn-outline home-more">See all 11 case studies →</a>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div><div class="section-label">How I work</div><h2>How I test</h2></div>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Read the scope</h3><p>Know what the product promises before testing it. A requirement I don’t understand is a bug I will miss.</p></div>
+      <div class="step"><h3>Break it on purpose</h3><p>Wrong inputs, boundaries, slow networks, keyboard only, someone trying to get in. Happy paths come last.</p></div>
+      <div class="step"><h3>Verify three times</h3><p>Reproduce every finding three times before reporting it. That habit has stopped me filing wrong bugs more than once.</p></div>
+      <div class="step"><h3>Report and retest</h3><p>Clear steps, evidence and severity. Then retest the fix on the real environment, and say so if it only half works.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div><div class="section-label">Toolbelt</div><h2>What I test with</h2></div>
+    </div>
+    <div class="tool-groups">
+      <div class="tool-group"><h3>Automation</h3><div class="skill-list"><span class="skill">Playwright</span><span class="skill">Pytest</span><span class="skill">Postman</span><span class="skill">Newman</span><span class="skill">Kane CLI</span><span class="skill">GitHub Actions</span></div></div>
+      <div class="tool-group"><h3>Quality types</h3><div class="skill-list"><span class="skill">API</span><span class="skill">Accessibility · WCAG</span><span class="skill">Security · OWASP</span><span class="skill">Performance · k6</span><span class="skill">Lighthouse</span><span class="skill">AI fairness</span></div></div>
+      <div class="tool-group"><h3>Practice</h3><div class="skill-list"><span class="skill">Test planning</span><span class="skill">Exploratory</span><span class="skill">Release testing</span><span class="skill">Testing in production</span><span class="skill">Bug reporting</span><span class="skill">Mutation testing</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="callout">I failed three HNG stages and paid twice to stay in. I finished as a finalist. That taught me more about QA than the passes did: be honest about what you got wrong, then fix it.</p>
+    <p style="margin-top:1rem;"><a href="journey.html">Read the stage-by-stage journey →</a></p>
+  </section>
+
+  <section class="cta">
+    <h2>Hiring a QA engineer?</h2>
+    <p>I’m open to QA roles, contract testing and research work.</p>
+    <div class="btn-row">
+      <a href="mailto:oloweoluwadarasimi@gmail.com" class="btn btn-solid">Email me</a>
+      <a href="https://www.linkedin.com/in/oluwadarasimiolowe" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Oluwadarasimi Olowe &middot; QA Engineer &middot; HNG14 QA Finalist &middot;
+  <a href="https://github.com/LovableLynx" target="_blank">GitHub</a> &middot;
+  <a href="https://www.linkedin.com/in/oluwadarasimiolowe" target="_blank">LinkedIn</a> &middot;
+  <a href="mailto:oloweoluwadarasimi@gmail.com">oloweoluwadarasimi@gmail.com</a></p>
+</footer>
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const menu = document.getElementById("nav-menu");
+  hamburger.addEventListener("click", function() { menu.classList.toggle("open"); });
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="bench.js"></script>
+<script src="tilt.js" defer></script>
+<script src="doodle.js" defer></script>
+<script src="scroll.js" defer></script>
+</body>
+</html>

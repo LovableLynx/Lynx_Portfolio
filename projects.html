@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects | Oluwadarasimi Olowe</title>
+  <meta name="description" content="QA case studies and testing tools by Oluwadarasimi Olowe."/>
+  <link rel="icon" href="data:,"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="theme.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Oluwadarasimi <span>Olowe</span></a>
+    <div class="nav-right">
+      <ul id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="artifacts.html">Artifacts</a></li>
+        <li><a href="plan.html">Future</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="theme-btn" id="theme-btn" aria-label="Change theme">Auto</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="section-label">Projects</div>
+    <h1>Case studies</h1>
+    <p>Live products I tested, and the testing tools and research I built. Each one covers the context, what I did, and what I found.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter projects"><button class="filter" aria-pressed="true" data-f="all">All<span class="n">11</span></button><button class="filter" aria-pressed="false" data-f="tested">Products I tested<span class="n">5</span></button><button class="filter" aria-pressed="false" data-f="built">Tools I built<span class="n">5</span></button><button class="filter" aria-pressed="false" data-f="research">Research<span class="n">1</span></button></div>
+  <div class="cs-grid">
+    <h2 class="sr-only">Case studies</h2>
+    <article class="cs" id="ads" data-cat="tested">
+      <div class="cs-top"><span class="cs-kind">Security QA · Sep – Oct 2026</span><span class="verdict v-fail">High-severity bug found</span></div>
+      <h3>ADS Coding Academy</h3>
+      <p class="lede">A coding school platform with online registration and Paystack payments.</p>
+      <div class="metric-row"><div class="metric"><b>14/15</b><span>guesses got through</span></div><div class="metric"><b>~23s</b><span>cold start</span></div><div class="metric"><b>9 pages</b><span>retest report</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Black-box testing on the live site: no code, repository or database access.</dd>
+        <dt>Approach</dt><dd>Tested in September, then went back in October to retest every finding and probe the auth endpoints the way an attacker would.</dd>
+        <dt>Result</dt><dd>The login rate limiter promised 5 attempts per 15 minutes, but its count was not shared across server instances. In a live proof of concept, <strong>only 1 of 15 password guesses was blocked</strong>. I corrected my own first explanation after a retest proved it wrong, and wrote up the fix: a shared rate-limit store.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Security testing</span><span class="skill">Rate-limit testing</span><span class="skill">Retesting</span><span class="skill">Black-box</span><span class="skill">Paystack</span></div>
+      <div class="cs-links"><span class="locked">🔒 Report withheld: describes security weaknesses</span></div>
+    </article>
+    <article class="cs" id="vettika" data-cat="tested">
+      <div class="cs-top"><span class="cs-kind">QA Automation · Part-time · Jun 2026 – now</span><span class="verdict v-pass">Release gate</span></div>
+      <h3>Vettika</h3>
+      <p class="lede">Runs first-round job interviews with a voice AI, then gives the recruiter a transcript and a scored report.</p>
+      <div class="metric-row"><div class="metric"><b>QA → Prod</b><span>gate I owned</span></div><div class="metric"><b>Voice AI</b><span>live interviews tested</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Every change lands on a QA site first. Nothing reaches vettika.com until QA signs it off.</dd>
+        <dt>Approach</dt><dd>Wrote and ran Playwright end-to-end tests for the main recruiter and candidate flows, tested the live voice interview, used Playwright to reproduce reported bugs, and tracked defects in GitHub Issues.</dd>
+        <dt>Result</dt><dd>Caught an end-to-end <strong>data integrity issue</strong> before it reached more users, by testing with Playwright and checking the source code instead of relying on what a merged PR said it fixed. I re-test each fix before it is promoted to production.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Playwright</span><span class="skill">Release testing</span><span class="skill">Voice AI testing</span><span class="skill">End-to-end</span><span class="skill">Exploratory</span><span class="skill">Bug reporting</span></div>
+      <div class="cs-links"><span class="locked">🔒 Findings withheld: company data</span></div>
+    </article>
+    <article class="cs" id="healthcare" data-cat="tested">
+      <div class="cs-top"><span class="cs-kind">QA Automation · Part-time · Jun 2026 – now</span><span class="verdict v-pass">Regression suite</span></div>
+      <h3>Healthcare Booking Platform</h3>
+      <p class="lede">A platform where patients book appointments and manage their accounts.</p>
+      <dl>
+        <dt>Context</dt><dd>Booking and account flows have to work the same on desktop and on phones.</dd>
+        <dt>Approach</dt><dd>Built Playwright regression tests for the booking and account flows across desktop and mobile viewports.</dd>
+        <dt>Result</dt><dd>Used Playwright to isolate and confirm bugs in branding, copy and redirect flows before logging them, so every report came with a reproducible test.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Playwright</span><span class="skill">Regression testing</span><span class="skill">Mobile viewports</span><span class="skill">Bug reporting</span></div>
+      <div class="cs-links"><span class="locked">🔒 Client name and findings withheld</span></div>
+    </article>
+    <article class="cs" id="skillbridge" data-cat="tested">
+      <div class="cs-top"><span class="cs-kind">HNG14 · Stages 6–8</span><span class="verdict v-warn">Staging / partial prod</span></div>
+      <h3>SkillBridge</h3>
+      <p class="lede">A talent pipeline that connects candidates with employers through verified skill assessments. I was the only QA engineer on the team.</p>
+      <div class="metric-row"><div class="metric"><b>265</b><span>API requests</span></div><div class="metric"><b>24</b><span>a11y bugs</span></div><div class="metric"><b>12</b><span>OWASP findings</span></div><div class="metric"><b>5.2s</b><span>login @ 20 users</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>No QA process before I joined. Auth, assessments and role-based access all needed coverage.</dd>
+        <dt>Approach</dt><dd>Built a 78-request Postman/Newman regression suite across 11 modules (later grown to <strong>265 requests and 408 assertions</strong>), then ran exploratory, accessibility (WCAG), API security (OWASP Top 10) and k6/Lighthouse performance passes.</dd>
+        <dt>Result</dt><dd>Logged <strong>24 accessibility bugs</strong> and <strong>12 security findings</strong> with an attack-chain analysis. Found the real login flow took <strong>5.2s at 20 users</strong> and failed at 150, after catching that my first load test only measured rejected logins.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Postman</span><span class="skill">Newman</span><span class="skill">k6</span><span class="skill">Lighthouse</span><span class="skill">WCAG</span><span class="skill">OWASP Top 10</span></div>
+      <div class="cs-links"><a href="artifacts.html">Performance report ↗</a><a href="artifacts.html">A11y & security report ↗</a></div>
+    </article>
+    <article class="cs" id="clinsight" data-cat="tested">
+      <div class="cs-top"><span class="cs-kind">HNG14 · Stage 5</span><span class="verdict v-info">MVP</span></div>
+      <h3>ClinSight</h3>
+      <p class="lede">A healthcare AI platform. I joined at MVP stage, working inside a cross-functional team.</p>
+      <div class="metric-row"><div class="metric"><b>1</b><span>formal test plan</span></div><div class="metric"><b>OTP</b><span>boundary cases</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>The authentication and OTP flow had no written test strategy.</dd>
+        <dt>Approach</dt><dd>Wrote the full QA test plan: entry and exit criteria, a risk-priority framework, and boundary tests for OTP expiry and repeated failed attempts.</dd>
+        <dt>Result</dt><dd>Worked from assigned tickets: wrote and ran the test cases, then logged the defects. It was my first time working inside a real product team.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Test planning</span><span class="skill">API testing</span><span class="skill">Boundary testing</span><span class="skill">Bug reporting</span></div>
+      <div class="cs-links"><a href="artifacts.html">Test plan ↗</a></div>
+    </article>
+    <article class="cs" id="kane-fairness" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Research tool · Nov 2026</span><span class="verdict v-fail">Bias detected</span></div>
+      <h3>Kane Fairness Auditor</h3>
+      <p class="lede">Bias audits for AI hiring tools, run only through the tool’s own web interface.</p>
+      <div class="metric-row"><div class="metric"><b>10/10</b><span>candidates flipped</span></div><div class="metric"><b>1,600</b><span>CVs in robustness study</span></div><div class="metric"><b>0</b><span>model access needed</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Fairness toolkits need access to the model. Employers only get a login screen, yet NYC Local Law 144 and the EU AI Act hold them accountable.</dd>
+        <dt>Approach</dt><dd>Kane CLI submits <strong>CV twins</strong> through the real UI: identical CVs that differ only in name and pronouns, plus a same-group <strong>placebo</strong> name to separate bias from noise. Results seal into an evidence pack and gate deploys in CI.</dd>
+        <dt>Result</dt><dd>TalentScreen failed: demographic swaps moved scores <strong>0.50 more</strong> than placebo swaps, and <strong>10 of 10</strong> candidates flipped on sex or name group while placebo names never did. Checked for robustness on 1,600 CVs.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Kane CLI</span><span class="skill">Python</span><span class="skill">Correspondence testing</span><span class="skill">CI gating</span><span class="skill">AI fairness</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/kane-fairness-auditor" target="_blank" rel="noopener">GitHub ↗</a><a href="https://kane-fairness-auditor.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://youtu.be/ZwGMvpudWpQ" target="_blank" rel="noopener">5-min video ↗</a></div>
+    </article>
+    <article class="cs" id="fairness-gate" data-cat="research">
+      <div class="cs-top"><span class="cs-kind">Research · 2026</span><span class="verdict v-info">Research</span></div>
+      <h3>Fairness Gate</h3>
+      <p class="lede">Treats “is this hiring model biased?” as a question a test suite should answer, the way a failing unit test blocks a merge.</p>
+      <div class="metric-row"><div class="metric"><b>3</b><span>gates tested</span></div><div class="metric"><b>60</b><span>deleted tests went unnoticed</span></div><div class="metric"><b>13</b><span>gaps closed</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Fairness checks usually live in notebooks after deployment. Nobody tests the gate itself.</dd>
+        <dt>Approach</dt><dd>Trained gender-biased, ethnicity-biased and reference models on FairCVdb, wrote the fairness metrics as pytest assertions, and wired them into a GitHub Actions deploy gate.</dd>
+        <dt>Result</dt><dd>Building the gate surfaced a real inverted-assertion bug that would have let a known-biased model deploy, so I tested the tests: 27 faults in the gate logic, two fairness libraries checked against formulas I derived by hand, then the same study on a security gate and a four-fifths-rule compliance gate. Across all three, <strong>none of 60 deleted tests or empty assertions was caught</strong>, and <strong>13 surviving mutants</strong> exposed real gaps that I closed with new tests.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Python</span><span class="skill">Pytest</span><span class="skill">GitHub Actions</span><span class="skill">Mutation testing</span><span class="skill">Fairness metrics</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/bias-recruitment-testing" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+    <article class="cs" id="sabi" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Team lead · NAIC 2026</span><span class="verdict v-pass">Evaluated</span></div>
+      <h3>Sabi: N-ATLAS Exam Tutor</h3>
+      <p class="lede">A fine-tuned tutor that helps Nigerian students work out the answer instead of handing it over. Built for the National AI Innovation Challenge 2026.</p>
+      <div class="metric-row"><div class="metric"><b>2.1%</b><span>gives the answer away</span></div><div class="metric"><b>100%</b><span>asks a guiding question</span></div><div class="metric"><b>642</b><span>held-out examples</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Students copy chatbot answers, then get stuck when they meet the same kind of question alone in the exam hall.</dd>
+        <dt>Approach</dt><dd>Fine-tuned a LoRA adapter on N-ATLAS for WAEC/JAMB subjects, then evaluated it against the base model on 642 held-out examples: same prompt, same settings.</dd>
+        <dt>Result</dt><dd>How often it gave the answer away in its first reply fell from <strong>32.2% to 2.1%</strong>, and it <strong>asked a guiding question 100%</strong> of the time (base model: 15.3%).</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">LoRA fine-tuning</span><span class="skill">LLM evaluation</span><span class="skill">Python</span><span class="skill">Hugging Face</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/sabi" target="_blank" rel="noopener">GitHub ↗</a><a href="https://sabi-app-wine.vercel.app" target="_blank" rel="noopener">Try it ↗</a><a href="https://huggingface.co/LovableLynx/Sabi-N-ATLaS-Tutor-LoRA-Powered-by-Awarri" target="_blank" rel="noopener">Model ↗</a></div>
+    </article>
+    <article class="cs" id="regend" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Dev tool · OpenAI Build Week</span><span class="verdict v-info">CLI</span></div>
+      <h3>Regend: Regression Triage</h3>
+      <p class="lede">Explains <em>why</em> API regression tests broke, not just that they broke.</p>
+      <div class="metric-row"><div class="metric"><b>6</b><span>root-cause categories</span></div><div class="metric"><b>50 → 1</b><span>logs to read</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>A 50-test run with 10 failures means 10 manual investigations, and most fall into the same few patterns.</dd>
+        <dt>Approach</dt><dd>Diffs two Newman reports (before and after a change) request by request.</dd>
+        <dt>Result</dt><dd>Sorts every broken test into one of <strong>6 root causes</strong> (auth failure, endpoint down, schema change, rate-limit regression, flaky, logic bug) in a single prioritised summary.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Node.js</span><span class="skill">Newman</span><span class="skill">Postman</span><span class="skill">Regression testing</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/regression-diff-triage-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+    <article class="cs" id="opportunity-radar" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Hackathon · BuildHER 2026</span><span class="verdict v-pass">4th place</span></div>
+      <h3>Opportunity Radar</h3>
+      <p class="lede">Matches African students to real scholarships and grants, and flags the listings that look like scams.</p>
+      <div class="metric-row"><div class="metric"><b>4th</b><span>BuildHER Hackathon</span></div><div class="metric"><b>2</b><span>evidence-backed checks</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Scholarship sites hand you a list and leave you to guess whether you qualify and whether the listing is even real.</dd>
+        <dt>Approach</dt><dd>An Apify Actor that finds live listings, checks eligibility (deadline, nationality, education level) and scans for red flags like upfront fees, with evidence behind each result.</dd>
+        <dt>Result</dt><dd>Won <strong>4th place</strong> at the She Code Africa × Apify BuildHER Hackathon.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">Apify</span><span class="skill">JavaScript</span><span class="skill">Trust &amp; safety</span><span class="skill">Evaluation</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/opportunity-radar" target="_blank" rel="noopener">GitHub ↗</a><a href="https://opportunity-radar-by-edubridge.vercel.app" target="_blank" rel="noopener">Live ↗</a></div>
+    </article>
+    <article class="cs" id="kaneloop" data-cat="built">
+      <div class="cs-top"><span class="cs-kind">Dev tool · 2026</span><span class="verdict v-info">Tool</span></div>
+      <h3>KaneLoop AI</h3>
+      <p class="lede">Describe a feature, generate it, and have a real browser check that it works.</p>
+      <div class="metric-row"><div class="metric"><b>Plan → Generate → Verify</b><span>loop</span></div></div>
+      <dl>
+        <dt>Context</dt><dd>Generated code often looks right but has never actually been run.</dd>
+        <dt>Approach</dt><dd>Kane CLI drives a headless browser against the running app and streams pass/fail results with evidence. Failures are auto-healed and run again.</dd>
+        <dt>Result</dt><dd>No generated feature counts as done until a browser has seen it work.</dd>
+      </dl>
+      <div class="skill-list"><span class="skill">React</span><span class="skill">TypeScript</span><span class="skill">Kane CLI</span><span class="skill">Browser automation</span></div>
+      <div class="cs-links"><a href="https://github.com/LovableLynx/kaneloop-ai" target="_blank" rel="noopener">GitHub ↗</a><a href="https://kaneloop-ai.vercel.app" target="_blank" rel="noopener">UI preview ↗</a></div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <p>Oluwadarasimi Olowe &middot; QA Engineer &middot; HNG14 QA Finalist &middot;
+  <a href="https://github.com/LovableLynx" target="_blank">GitHub</a> &middot;
+  <a href="https://www.linkedin.com/in/oluwadarasimiolowe" target="_blank">LinkedIn</a> &middot;
+  <a href="mailto:oloweoluwadarasimi@gmail.com">oloweoluwadarasimi@gmail.com</a></p>
+</footer>
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const menu = document.getElementById("nav-menu");
+  hamburger.addEventListener("click", function() { menu.classList.toggle("open"); });
+</script>
+<script>
+  document.querySelectorAll('.filter').forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.dataset.f;
+      document.querySelectorAll('.filter').forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); });
+      document.querySelectorAll('.cs').forEach(function(c){ c.hidden = !(f==='all' || c.dataset.cat===f); });
+    });
+  });
+</script>
+<script src="tilt.js" defer></script>
+<script src="scroll.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Oluwadarasimi Olowe</title>
+  <meta name="description" content="Oluwadarasimi Olowe, QA engineer."/>
+  <link rel="icon" href="data:,"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="theme.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Oluwadarasimi <span>Olowe</span></a>
+    <div class="nav-right">
+      <ul id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="artifacts.html">Artifacts</a></li>
+        <li><a href="plan.html">Future</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <button class="theme-btn" id="theme-btn" aria-label="Change theme">Auto</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="page-header">
+    <div class="section-label">Contact</div>
+    <h1>Get in touch</h1>
+    <p>Email me, message me on LinkedIn, or download my CV.</p>
+  </div>
+
+  <div class="card">
+    <div class="profile-block" style="border-bottom:none; padding-bottom:0; margin-bottom:0;">
+      <div class="profile-photo">
+        <img src="profile-480.jpg" width="240" height="300" alt="Oluwadarasimi Olowe"
+             onerror="this.parentElement.innerHTML='👩🏾&zwj;💻'"/>
+      </div>
+      <div class="profile-name">Oluwadarasimi Olowe</div>
+      <div class="profile-title">QA Engineer &middot; HNG14 QA Finalist</div>
+      <div class="profile-links">
+        <a href="mailto:oloweoluwadarasimi@gmail.com">oloweoluwadarasimi@gmail.com</a>
+        <a href="https://www.linkedin.com/in/oluwadarasimiolowe" target="_blank">LinkedIn</a>
+        <a href="https://github.com/LovableLynx" target="_blank">GitHub</a>
+        <a href="https://medium.com/@Lovable_lynx" target="_blank">Medium</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <p style="font-family:var(--mono); font-size:0.68rem; color:var(--text-dim);
+       text-transform:uppercase; letter-spacing:1.2px; margin-bottom:1rem;">
+      Resume
+    </p>
+    <p style="color:var(--text-muted); margin-bottom:1.25rem; line-height:1.8;">
+      A one-page summary of my QA experience, skills, and background.
+    </p>
+    <a href="Oluwadarasimi_Olowe_CV.pdf" target="_blank" class="btn btn-solid">
+      View / Download CV
+    </a>
+  </div>
+
+  <div class="card">
+    <p style="color:var(--text-muted); line-height:1.85; text-align:center;">
+      Whether it is about QA work, opportunities, or just to say hello,
+      email is the best way to reach me. I usually reply within a day or two.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <p>Oluwadarasimi Olowe &middot; QA Engineer &middot; HNG14 QA Finalist &middot;
+  <a href="https://github.com/LovableLynx" target="_blank">GitHub</a> &middot;
+  <a href="https://www.linkedin.com/in/oluwadarasimiolowe" target="_blank">LinkedIn</a> &middot;
+  <a href="mailto:oloweoluwadarasimi@gmail.com">oloweoluwadarasimi@gmail.com</a></p>
+</footer>
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const menu = document.getElementById("nav-menu");
+  hamburger.addEventListener("click", function() { menu.classList.toggle("open"); });
+</script>
+<script src="scroll.js" defer></script>
+</body>
+</html>
