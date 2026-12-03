@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&family=Nanum+Pen+Script&display=swap');
+
+/* QC inspection tags + Adire indigo + a tester's notebook.
+   Loaded after style.css; only changes the look, not the layout or the interactions. */
+:root {
+  --bg: #f5f0e4;            /* cotton paper */
+  --surface: #fffdf7;
+  --surface2: #ece5d3;
+  --rule: #d8cfba;
+  --rule2: #a89f8a;
+  --ink: #161a2b;
+  --muted: #464a5c;
+  --dim: #5a5e6e;
+  --indigo: #1f2b5e;
+  --indigo2: #33438a;
+  --on-indigo: #f3efe6;
+  --kraft: #d9bb8c;
+  --kraft-ink: #2b1e0d;
+  --red: #b3241a;
+  --green: #276338;
+  --grid: rgba(31, 43, 94, 0.075);
+  --serif: 'Stardos Stencil', 'Arial Black', sans-serif;
+  --sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --mono: 'Courier Prime', 'Courier New', monospace;
+  --hand: 'Nanum Pen Script', 'Comic Sans MS', cursive;
+}
+[data-theme="dark"] {
+  --bg: #0e1330; --surface: #161d42; --surface2: #1d2654; --rule: #2c3668; --rule2: #4a5590;
+  --ink: #eef0f7; --muted: #c0c4d8; --dim: #a9aec6; --red: #ff7a66; --green: #86d197;
+  --indigo2: #8796e0; --grid: rgba(255, 255, 255, 0.045); --red-soft: rgba(255,122,102,0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1330; --surface: #161d42; --surface2: #1d2654; --rule: #2c3668; --rule2: #4a5590;
+    --ink: #eef0f7; --muted: #c0c4d8; --dim: #a9aec6; --red: #ff7a66; --green: #86d197;
+    --indigo2: #8796e0; --grid: rgba(255, 255, 255, 0.045); --red-soft: rgba(255,122,102,0.12);
+  }
+}
+
+/* notebook grid paper */
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font-size: 17px;
+}
+
+/* ---------- nav: indigo with an adire strip ---------- */
+nav { background: var(--indigo); border-bottom: none; color: var(--on-indigo); }
+nav::after { content: ""; display: block; height: 14px; background: url(adire.svg) 0 0 / 56px 56px repeat-x; border-top: 2px solid var(--kraft); }
+.logo { color: var(--on-indigo); font-family: var(--serif); font-weight: 700; letter-spacing: 0.5px; font-size: 1.35rem; }
+.logo span { font-style: normal; color: var(--kraft); }
+nav ul a { color: #cfd3ea; font-family: var(--mono); font-size: 0.88rem; }
+nav ul a:hover, nav ul a.active { color: #fff; }
+nav ul a.active { text-decoration-color: var(--kraft); }
+.theme-btn, .hamburger { color: var(--on-indigo); border-color: rgba(243,239,230,.5); }
+.theme-btn:hover, .hamburger:hover { border-color: var(--on-indigo); }
+@media (max-width: 760px) { #nav-menu { background: var(--indigo); border-bottom: 2px solid var(--kraft); } }
+
+/* ---------- type ---------- */
+h1, h2, .section-head h2, .page-header h1, .cs h3, .tl-item h3, .art-card h3, .card h2, .finding h3,
+.count-num, .metric b, .step::before, .profile-name, .cta h2 { font-family: var(--serif); font-weight: 700; letter-spacing: 0; }
+.hero h1 { font-size: clamp(2.1rem, 4.7vw, 4.3rem); line-height: 0.98; text-transform: uppercase; overflow-wrap: normal; }
+.hero h1 em { font-style: normal; color: var(--indigo2); }
+.section-head h2, .page-header h1 { text-transform: uppercase; }
+.cs h3, .tl-item h3, .art-card h3 { font-size: 1.6rem; }
+.metric b { font-size: 1.5rem; }
+.callout { font-family: var(--hand); font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.05; max-width: 30ch; }
+
+/* section labels as kraft tags, numbered like inspection sheets */
+main { counter-reset: sheet; }
+.section-label {
+  position: relative; display: block; width: fit-content; counter-increment: sheet;
+  background: var(--kraft); color: var(--kraft-ink); font-family: var(--mono); font-weight: 700;
+  padding: 0.15rem 0.7rem 0.15rem 1.5rem; margin-bottom: 0.7rem;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+}
+.section-label::before { content: ""; position: absolute; left: 8px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--kraft-ink); }
+.section-label::after { content: " · No. " counter(sheet, decimal-leading-zero); opacity: .75; }
+.section-label a { color: var(--kraft-ink); }
+
+/* hero label = inspection tag with a barcode */
+.hero-label {
+  display: inline-flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+  background: var(--kraft); color: var(--kraft-ink); font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+  padding: 0.45rem 0.9rem; border: 1px dashed var(--kraft-ink);
+}
+.hero-label::after { content: ""; width: 74px; height: 22px; background: repeating-linear-gradient(90deg, var(--kraft-ink) 0 2px, transparent 2px 4px, var(--kraft-ink) 4px 5px, transparent 5px 8px, var(--kraft-ink) 8px 11px, transparent 11px 12px); }
+.hero-label .open { color: #12401d; }
+
+/* ---------- the photo sits on adire cloth ---------- */
+.me::before { content: ""; position: absolute; inset: 8% -6% -4% 10%; background: url(adire.svg) 0 0 / 90px 90px; transform: rotate(4deg); border: 2px solid var(--ink); }
+.me-frame { box-shadow: 10px 12px 0 var(--indigo); }
+.me-note { font-size: 2.3rem; }
+.me-caught { font-size: 1.8rem; background: var(--surface); padding: 0 .4rem; }
+
+/* ---------- counts as hanging tags ---------- */
+.hero-counts { border: none; gap: 1rem; margin-top: 3rem; }
+.count-item, .count-item + .count-item {
+  position: relative; background: var(--kraft); color: var(--kraft-ink); border: none; padding: 1.4rem 1rem 1rem;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+}
+.count-item:nth-child(odd) { rotate: -1.2deg; } .count-item:nth-child(even) { rotate: 1deg; }
+.count-item::before { content: ""; position: absolute; top: 8px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--kraft-ink); }
+.count-label { color: var(--kraft-ink); }
+@media (max-width: 760px) { .count-item:nth-child(-n+2) { border-bottom: none; } .count-item:nth-child(3) { padding-left: 1rem; } }
+
+/* ---------- cards = inspection sheets with a punched hole ---------- */
+.cs, .art-card, .tl-item, .card { border: 1.5px solid var(--ink); background: var(--surface); }
+.cs::after, .art-card::after, .tl-item::after { content: ""; position: absolute; top: 12px; right: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.art-card { position: relative; }
+.cs-top { padding-right: 1.4rem; border-bottom: 2px dashed var(--rule2); padding-bottom: 0.7rem; }
+.cs:hover { box-shadow: 8px 8px 0 var(--indigo); border-color: var(--ink); }
+a.art-card:hover { box-shadow: 6px 6px 0 var(--indigo); }
+.cs-kind, .art-type, .tl-stage, .cs dt { font-family: var(--mono); font-weight: 700; }
+
+/* highlighter on the numbers that matter, like notes */
+.cs dd strong, .hero-bio strong:not(.circled) { background: linear-gradient(transparent 55%, color-mix(in srgb, #f2c94c 70%, transparent) 55%, color-mix(in srgb, #f2c94c 70%, transparent) 92%, transparent 92%); color: var(--ink); }
+[data-theme="dark"] .cs dd strong { background: linear-gradient(transparent 60%, rgba(242,201,76,.35) 60%, rgba(242,201,76,.35) 92%, transparent 92%); }
+
+/* ---------- verdicts as rubber stamps ---------- */
+.verdict { font-family: var(--serif); font-weight: 700; font-size: 0.78rem; letter-spacing: 1.2px; border: 3px double currentColor; padding: 0.15rem 0.55rem; transform: rotate(-2.5deg); background: transparent; }
+.v-fail { background: transparent; }
+
+/* ---------- steps, tools, skills ---------- */
+.step::before { content: "0" counter(step); color: var(--indigo2); font-size: 2.6rem; }
+.skill { font-family: var(--mono); border: 1px solid var(--rule2); background: var(--surface); color: var(--ink); }
+.tool-group h3 { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+
+/* ---------- buttons ---------- */
+.btn { font-family: var(--mono); font-weight: 700; border-width: 2px; }
+.btn-solid { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); box-shadow: 4px 4px 0 var(--kraft); }
+.btn-solid:hover { background: var(--red); border-color: var(--red); }
+.filter[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
+.finding-tabs button { font-family: var(--mono); }
+
+/* ---------- CTA on indigo cloth ---------- */
+.cta { position: relative; background: var(--indigo); color: var(--on-indigo); border: none; padding: 3rem 2rem; }
+.cta::before { content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 18px; background: url(adire.svg) 0 0 / 60px 60px repeat-x; }
+.cta h2 { color: var(--on-indigo); text-transform: uppercase; }
+.cta p { color: #d5d9ee; }
+.cta .btn-solid { background: var(--kraft); border-color: var(--kraft); color: var(--kraft-ink); box-shadow: 4px 4px 0 #0b1029; }
+.cta .btn-outline { color: var(--on-indigo); border-color: var(--on-indigo); }
+.cta .btn-outline:hover { background: var(--on-indigo); color: var(--indigo); }
+.cta .pen path { stroke: var(--kraft); }
+
+/* ---------- footer: adire band ---------- */
+footer { border-top: none; padding: 0; background: url(adire.svg) 0 0 / 90px 90px; }
+footer p { background: var(--indigo); color: var(--on-indigo); padding: 1.3rem 1.5rem; margin: 46px auto 0; border-top: 2px solid var(--kraft); max-width: none; text-align: center; font-family: var(--mono); }
+footer a { color: var(--kraft); }
+
+/* page headers and bench */
+.page-header, .section-head { border-bottom: 2px solid var(--ink); }
+.bench { border: 1.5px solid var(--ink); }
+.timeline::before { background: var(--ink); width: 2px; }
+.tl-dot { border-width: 2px; }
+.scroll-note { font-size: 1.6rem; }
+.profile-photo { border: 2px solid var(--ink); }
+.finding-tabs button[aria-pressed="true"] { color: var(--bg); }
+.hero-counts { margin-bottom: 4.5rem; }
