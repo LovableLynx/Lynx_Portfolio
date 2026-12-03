@@ -115,8 +115,9 @@ a.art-card:hover { box-shadow: 6px 6px 0 var(--indigo); }
 .cs-kind, .art-type, .tl-stage, .cs dt { font-family: var(--mono); font-weight: 700; }
 
 /* highlighter on the numbers that matter, like notes */
-.cs dd strong, .hero-bio strong:not(.circled) { background: linear-gradient(transparent 55%, color-mix(in srgb, #f2c94c 70%, transparent) 55%, color-mix(in srgb, #f2c94c 70%, transparent) 92%, transparent 92%); color: var(--ink); }
-[data-theme="dark"] .cs dd strong { background: linear-gradient(transparent 60%, rgba(242,201,76,.35) 60%, rgba(242,201,76,.35) 92%, transparent 92%); }
+.cs dd strong, .hero-bio strong:not(.circled) { --hl: rgba(217,187,140,.75); background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%); color: var(--ink); }
+[data-theme="dark"] .cs dd strong { --hl: rgba(217,187,140,.32); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cs dd strong { --hl: rgba(217,187,140,.32); } }
 
 /* ---------- verdicts as rubber stamps ---------- */
 .verdict { font-family: var(--serif); font-weight: 700; font-size: 0.78rem; letter-spacing: 1.2px; border: 3px double currentColor; padding: 0.15rem 0.55rem; transform: rotate(-2.5deg); background: transparent; }
