@@ -1,4 +1,4 @@
-// A product drawn as five stacked layers. Each red mark is a real bug from a case study.
+// A product drawn as five stacked layers. Each red mark comes from a case study.
 const FINDINGS = [
   { layer: 0, where: 'Interface · Healthcare booking platform', title: 'Branding, copy and redirect bugs, each with a test',
     text: 'I built Playwright regression tests for the booking and account flows on desktop and mobile, then used them to isolate and confirm each bug before logging it, so every report came with a test that reproduces it.',
@@ -9,8 +9,8 @@ const FINDINGS = [
   { layer: 2, where: 'Data · Vettika', title: 'A data integrity bug, caught before it spread',
     text: 'On a live AI recruitment platform, I tested the full flow with Playwright and checked the source code instead of trusting what a merged pull request said it fixed.',
     href: 'projects.html#vettika', at: [0.4, -0.45] },
-  { layer: 3, where: 'AI model · TalentScreen AI', title: 'Changing only the name flipped 10 of 10 candidates',
-    text: 'I sent identical CV twins through the tool’s own web page. Swapping sex or name group flipped the decision every time; placebo names from the same group never did.',
+  { layer: 3, where: 'AI model · TalentScreen, my demo tool', title: 'Changing only the name flipped 10 of 10 candidates',
+    text: 'I made this demo biased on purpose, to check that my audit would catch it. I sent identical CV twins through its web page. Swapping sex or name group flipped the decision every time; placebo names from the same group never did.',
     href: 'projects.html#kane-fairness', at: [-0.5, -0.35] },
   { layer: 4, where: 'Tests · Fairness Gate', title: '13 gaps hiding in my own test suite',
     text: 'I tested the tests. None of 60 deleted tests or empty assertions was caught, and 13 surviving mutants showed real gaps. I closed them with new tests.',
