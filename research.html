@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Research | Oluwadarasimi Olowe</title>
-  <meta name="description" content="Research by Oluwadarasimi Olowe on testing AI systems for fairness, security and reliability."/>
+  <meta name="description" content="Research by Oluwadarasimi Olowe on software testing with AI, and tests that keep AI coding agents in check."/>
   <link rel="icon" href="data:,"/>
   <link rel="stylesheet" href="style.css"/>
   <link rel="stylesheet" href="qc.css"/>
@@ -33,8 +33,8 @@
 <main>
   <div class="page-header">
     <div class="section-label">Research</div>
-    <h1>Testing the AI that judges people</h1>
-    <p>I research how to test AI systems for fairness, security and reliability. My background is in software testing, so I ask a tester’s question: when a system scores well, what would prove it wrong?</p>
+    <h1>What will break?</h1>
+    <p>I research software testing with AI. I like finding what will break before it reaches production, and now that AI agents write code, I want to know how tests can keep them in check.</p>
   </div>
 
   <section>
@@ -42,9 +42,9 @@
       <h2>What I want to work on</h2>
       <p style="color:var(--muted); line-height:1.8;">I’m looking for a funded PhD position in this area. These are the questions I keep coming back to:</p>
       <ul style="color:var(--muted); line-height:1.8; padding-left:1.1rem; margin-top:.6rem;">
-        <li>How do we check an AI system for bias when we can only see its web page, not its model?</li>
-        <li>Can a fairness check stop a bad release, the way a failing test does? And who tests that check?</li>
-        <li>Why does a model that works on one dataset fail on another, and can its explanations warn us?</li>
+        <li>When an AI agent writes the code, how do we check that it did what we asked?</li>
+        <li>Can AI write and repair browser tests that people can still read and trust?</li>
+        <li>Who tests the tests, if they are all that stops a bad release?</li>
       </ul>
       <div class="btn-row" style="margin-top:1.3rem;">
         <a href="Oluwadarasimi_Olowe_Academic_CV.pdf" target="_blank" class="btn btn-solid">Academic CV (PDF)</a>
@@ -57,6 +57,51 @@
   <section style="margin-top:3.5rem;">
     <div class="section-head"><div><div class="section-label">Studies</div><h2>What I have done</h2></div><p>The question, how I tested it, what I found, and what it does not prove.</p></div>
     <div class="cs-grid">
+      <article class="cs" id="kaneloop">
+        <div class="cs-top"><span class="cs-kind">Tool · 2026</span><span class="verdict v-info">Prototype</span></div>
+        <h3>KaneLoop: an AI agent that has to pass the test</h3>
+        <p class="lede">Describe a feature, let AI build it, and have a real browser check that it works.</p>
+        <div class="metric-row"><div class="metric"><b>3 steps</b><span>plan, generate, verify</span></div><div class="metric"><b>2</b><span>automatic fix attempts, at most</span></div></div>
+        <dl>
+          <dt>Question</dt><dd>Generated code often looks right but has never been run. Can a browser test catch that and send it back?</dd>
+          <dt>Method</dt><dd>Claude Code writes the feature. Kane CLI opens a real browser and checks it against a plain English description. If it fails, <strong>the report goes back to the agent</strong>, which fixes the code and is tested again.</dd>
+          <dt>Finding</dt><dd>The loop runs without a person stepping in. Two early checks failed because of <strong>how the instruction was written</strong>, not because of the feature, so the description needs testing too.</dd>
+          <dt>Limits</dt><dd>It is a prototype. I have not measured it on a large set of features yet, and the online version shows only the interface.</dd>
+        </dl>
+        <div class="skill-list"><span class="skill">AI coding agents</span><span class="skill">Browser testing</span><span class="skill">Kane CLI</span><span class="skill">TypeScript</span></div>
+        <div class="cs-links"><a href="https://github.com/LovableLynx/kaneloop-ai" target="_blank" rel="noopener">Code ↗</a><a href="https://kaneloop-ai.vercel.app" target="_blank" rel="noopener">UI preview ↗</a></div>
+      </article>
+
+      <article class="cs" id="fairness-gate">
+        <div class="cs-top"><span class="cs-kind">Independent study · 2026</span><span class="verdict v-info">Proof of concept</span></div>
+        <h3>Fairness Gate: testing the tests</h3>
+        <p class="lede">If tests decide what gets released, what happens when the tests are broken?</p>
+        <div class="metric-row"><div class="metric"><b>3</b><span>gates tested</span></div><div class="metric"><b>60</b><span>deleted tests went unnoticed</span></div><div class="metric"><b>13</b><span>gaps closed</span></div></div>
+        <dl>
+          <dt>Question</dt><dd>Can we trust the automatic checks that block a bad release?</dd>
+          <dt>Method</dt><dd>Built a release gate in pytest and GitHub Actions that blocks a biased hiring model. Then used mutation testing: put faults in on purpose to see if the tests notice. Repeated it on a security gate and a compliance gate.</dd>
+          <dt>Finding</dt><dd><strong>None of 60</strong> deleted or emptied tests was caught, and <strong>13 surviving faults</strong> showed real gaps, which I closed with new tests.</dd>
+          <dt>Limits</dt><dd>I have only tried this on three gates, and the hiring data is synthetic.</dd>
+        </dl>
+        <div class="skill-list"><span class="skill">Mutation testing</span><span class="skill">Fairness metrics</span><span class="skill">Pytest</span><span class="skill">GitHub Actions</span></div>
+        <div class="cs-links"><a href="https://github.com/LovableLynx/bias-recruitment-testing" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+
+      <article class="cs" id="kane-fairness">
+        <div class="cs-top"><span class="cs-kind">Independent study · Nov 2026</span><span class="verdict v-fail">Unstable on names</span></div>
+        <h3>Testing hiring tools through their own web page</h3>
+        <p class="lede">A browser agent tests the tool the way a user would, with no access to the code.</p>
+        <div class="metric-row"><div class="metric"><b>1,600</b><span>CVs scored</span></div><div class="metric"><b>27%</b><span>of candidates changed by a name</span></div><div class="metric"><b>3</b><span>tools audited</span></div></div>
+        <dl>
+          <dt>Question</dt><dd>When a name change moves a hiring decision, is it bias, or does the tool react to any new name?</dd>
+          <dt>Method</dt><dd>Sent in identical CVs with only the name and pronouns changed. Added a <strong>placebo</strong>: a second name from the same group. Checked the method first on two tools I built, one biased on purpose and one fair, then used it on an open-source model I did not train.</dd>
+          <dt>Finding</dt><dd>It failed the biased tool and passed the fair one. In one run on GitHub Actions, an AI agent then fixed the biased tool, a new browser test passed it, and the fix waited for a person to approve. On the open-source model, a name change alone changed the decision for <strong>27% of 100 candidates</strong> on realistic CVs.</dd>
+          <dt>Limits</dt><dd>The CVs are synthetic, the three tools are demos I set up, and the browser audit used 10 candidates per tool.</dd>
+        </dl>
+        <div class="skill-list"><span class="skill">Correspondence testing</span><span class="skill">Placebo control</span><span class="skill">Bootstrap CIs</span><span class="skill">Permutation tests</span></div>
+        <div class="cs-links"><a href="https://github.com/LovableLynx/kane-fairness-auditor" target="_blank" rel="noopener">Code ↗</a><a href="https://kane-fairness-auditor.onrender.com" target="_blank" rel="noopener">Results ↗</a></div>
+      </article>
+
       <article class="cs" id="thesis">
         <div class="cs-top"><span class="cs-kind">M.Sc. thesis · 2026</span><span class="verdict v-info">Viva completed</span></div>
         <h3>Phishing URL detection with explainable AI</h3>
@@ -71,37 +116,7 @@
         <div class="skill-list"><span class="skill">Random Forest</span><span class="skill">SHAP</span><span class="skill">LIME</span><span class="skill">DiCE</span><span class="skill">Cross-dataset testing</span></div>
       </article>
 
-      <article class="cs" id="fairness-gate">
-        <div class="cs-top"><span class="cs-kind">Independent study · 2026</span><span class="verdict v-info">Proof of concept</span></div>
-        <h3>Fairness Gate</h3>
-        <p class="lede">Bias checks that run as tests and block a release when they fail.</p>
-        <div class="metric-row"><div class="metric"><b>3</b><span>gates tested</span></div><div class="metric"><b>60</b><span>deleted tests went unnoticed</span></div><div class="metric"><b>13</b><span>gaps closed</span></div></div>
-        <dl>
-          <dt>Question</dt><dd>Can fairness be a pass or fail check in the release pipeline, and can we trust that check?</dd>
-          <dt>Method</dt><dd>Trained biased and unbiased hiring models on FairCVdb and wrote the fairness metrics as pytest tests. Then used mutation testing: put faults in the gate on purpose to see if the tests notice. Repeated it on a security gate and a compliance gate.</dd>
-          <dt>Finding</dt><dd><strong>None of 60</strong> deleted or emptied tests was caught, and <strong>13 surviving faults</strong> showed real gaps, which I closed with new tests.</dd>
-          <dt>Limits</dt><dd>FairCVdb profiles are synthetic, and I have only tried this on three gates.</dd>
-        </dl>
-        <div class="skill-list"><span class="skill">Mutation testing</span><span class="skill">Fairness metrics</span><span class="skill">Pytest</span><span class="skill">GitHub Actions</span></div>
-        <div class="cs-links"><a href="https://github.com/LovableLynx/bias-recruitment-testing" target="_blank" rel="noopener">Code ↗</a></div>
-      </article>
-
-      <article class="cs" id="kane-fairness">
-        <div class="cs-top"><span class="cs-kind">Independent study · Nov 2026</span><span class="verdict v-fail">Unstable on names</span></div>
-        <h3>Auditing hiring tools from the outside</h3>
-        <p class="lede">Checks a hiring tool for bias using only its web page, with no access to the model.</p>
-        <div class="metric-row"><div class="metric"><b>1,600</b><span>CVs scored</span></div><div class="metric"><b>27%</b><span>of candidates changed by a name</span></div><div class="metric"><b>3</b><span>tools audited</span></div></div>
-        <dl>
-          <dt>Question</dt><dd>When a name change moves a hiring decision, is it bias, or does the tool react to any new name?</dd>
-          <dt>Method</dt><dd>Sent in identical CVs with only the name and pronouns changed. Added a <strong>placebo</strong>: a second name from the same group. Checked the method first on two tools I built, one biased on purpose and one fair, then used it on an open-source model I did not train.</dd>
-          <dt>Finding</dt><dd>It failed the biased tool and passed the fair one. On the open-source model, a name change alone changed the decision for <strong>27% of 100 candidates</strong> on realistic CVs. The gender effect seen on short CVs disappeared on long ones.</dd>
-          <dt>Limits</dt><dd>The CVs are synthetic, the three tools are demos I set up, and the browser audit used 10 candidates per tool.</dd>
-        </dl>
-        <div class="skill-list"><span class="skill">Correspondence testing</span><span class="skill">Placebo control</span><span class="skill">Bootstrap CIs</span><span class="skill">Permutation tests</span></div>
-        <div class="cs-links"><a href="https://github.com/LovableLynx/kane-fairness-auditor" target="_blank" rel="noopener">Code ↗</a><a href="https://kane-fairness-auditor.onrender.com" target="_blank" rel="noopener">Results ↗</a></div>
-      </article>
-
-      <article class="cs" id="sabi">
+      <article class="cs" id="sabi" style="grid-column:1/-1;">
         <div class="cs-top"><span class="cs-kind">Team lead · NAIC 2026</span><span class="verdict v-pass">Evaluated</span></div>
         <h3>Sabi: a tutor that does not give the answer</h3>
         <p class="lede">A version of N-ATLAS, fine-tuned to guide students instead of answering for them.</p>
@@ -121,9 +136,9 @@
   <section style="margin-top:3.5rem;">
     <div class="section-head"><div><div class="section-label">Tools</div><h2>Tools I use</h2></div><p>What I used in the studies above and in my testing work.</p></div>
     <div class="tool-groups" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+      <div class="tool-group"><h3>Testing and automation</h3><div class="skill-list"><span class="skill">Playwright</span><span class="skill">cosmic-ray</span><span class="skill">Claude Code</span><span class="skill">Pytest</span><span class="skill">Kane CLI</span><span class="skill">Postman</span><span class="skill">k6</span><span class="skill">GitHub Actions</span></div></div>
       <div class="tool-group"><h3>Data and models</h3><div class="skill-list"><span class="skill">Python</span><span class="skill">pandas</span><span class="skill">NumPy</span><span class="skill">scikit-learn</span><span class="skill">XGBoost</span><span class="skill">LightGBM</span><span class="skill">LoRA</span><span class="skill">Hugging Face</span></div></div>
       <div class="tool-group"><h3>Explaining and fairness</h3><div class="skill-list"><span class="skill">SHAP</span><span class="skill">LIME</span><span class="skill">DiCE</span><span class="skill">Fairlearn</span><span class="skill">Aequitas</span></div></div>
-      <div class="tool-group"><h3>Testing and evidence</h3><div class="skill-list"><span class="skill">Pytest</span><span class="skill">cosmic-ray</span><span class="skill">Playwright</span><span class="skill">Kane CLI</span><span class="skill">Postman</span><span class="skill">k6</span><span class="skill">GitHub Actions</span></div></div>
       <div class="tool-group"><h3>Building and running</h3><div class="skill-list"><span class="skill">Google Colab</span><span class="skill">Gradio</span><span class="skill">Flask</span><span class="skill">Git</span><span class="skill">GitHub</span></div></div>
     </div>
   </section>
@@ -141,7 +156,7 @@
 
   <section class="cta" style="margin-top:4.5rem;">
     <h2>Supervising in this area?</h2>
-    <p>I’d like to hear about funded PhD positions on testing AI, AI fairness or AI security.</p>
+    <p>I’d like to hear about funded PhD positions on software testing, test automation and AI coding agents.</p>
     <div class="btn-row">
       <a href="mailto:oloweoluwadarasimi@gmail.com" class="btn btn-solid">Email me</a>
       <a href="Oluwadarasimi_Olowe_Academic_CV.pdf" target="_blank" class="btn btn-outline">Academic CV</a>
