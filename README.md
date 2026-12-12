@@ -12,6 +12,7 @@ The QA portfolio of Oluwadarasimi Olowe: QA engineer, HNG14 QA Finalist, and M.S
 | About | Background and skills |
 | Journey | HNG14 stage by stage, including the stages I failed, and the QA work after it |
 | Projects | Products I tested (SkillBridge, ClinSight, Vettika, ADS Coding Academy) and tools I built (Fairness Gate, Regend, Opportunity Radar, KaneLoop AI) |
+| Research | My thesis, studies on testing AI systems, publications and academic CV |
 | Artifacts | Reports, test plans, Postman collections and repositories. Some are withheld because they contain client or security-sensitive data |
 | Future | Where I am heading: security assurance and research on testing AI systems |
 | Contact | How to reach me |

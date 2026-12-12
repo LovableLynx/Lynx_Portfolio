@@ -159,3 +159,5 @@ footer a { color: var(--kraft); }
 .profile-photo { border: 2px solid var(--ink); }
 .finding-tabs button[aria-pressed="true"] { color: var(--bg); }
 .hero-counts { margin-bottom: 4.5rem; }
+/* eight menu links: tighten them on tablets so they fit on one line */
+@media (min-width: 761px) and (max-width: 920px) { nav ul { gap: 0; } nav ul a { padding: 0.35rem 0.28rem; font-size: 0.74rem; } }

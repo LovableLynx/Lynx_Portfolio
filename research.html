@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Research | Oluwadarasimi Olowe</title>
+  <meta name="description" content="Research by Oluwadarasimi Olowe on testing AI systems for fairness, security and reliability."/>
+  <link rel="icon" href="data:,"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="qc.css"/>
+  <script src="theme.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Oluwadarasimi <span>Olowe</span></a>
+    <div class="nav-right">
+      <ul id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="research.html" class="active">Research</a></li>
+        <li><a href="artifacts.html">Artifacts</a></li>
+        <li><a href="plan.html">Future</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="theme-btn" id="theme-btn" aria-label="Change theme">Auto</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="page-header">
+    <div class="section-label">Research</div>
+    <h1>Testing the AI that judges people</h1>
+    <p>I research how to test AI systems for fairness, security and reliability. My background is in software testing, so I ask a tester’s question: when a system scores well, what would prove it wrong?</p>
+  </div>
+
+  <section>
+    <div class="card">
+      <h2>What I want to work on</h2>
+      <p style="color:var(--muted); line-height:1.8;">I’m looking for a funded PhD position in this area. These are the questions I keep coming back to:</p>
+      <ul style="color:var(--muted); line-height:1.8; padding-left:1.1rem; margin-top:.6rem;">
+        <li>How do we check an AI system for bias when we can only see its web page, not its model?</li>
+        <li>Can a fairness check stop a bad release, the way a failing test does? And who tests that check?</li>
+        <li>Why does a model that works on one dataset fail on another, and can its explanations warn us?</li>
+      </ul>
+      <div class="btn-row" style="margin-top:1.3rem;">
+        <a href="Oluwadarasimi_Olowe_Academic_CV.pdf" target="_blank" class="btn btn-solid">Academic CV (PDF)</a>
+        <a href="mailto:oloweoluwadarasimi@gmail.com" class="btn btn-outline">Email me</a>
+        <a href="https://orcid.org/0009-0008-5914-4136" target="_blank" rel="noopener" class="btn btn-outline">ORCID</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:3.5rem;">
+    <div class="section-head"><div><div class="section-label">Studies</div><h2>What I have done</h2></div><p>The question, how I tested it, what I found, and what it does not prove.</p></div>
+    <div class="cs-grid">
+      <article class="cs" id="thesis">
+        <div class="cs-top"><span class="cs-kind">M.Sc. thesis · 2026</span><span class="verdict v-info">Viva completed</span></div>
+        <h3>Phishing URL detection with explainable AI</h3>
+        <p class="lede">A detector that looked excellent on its own data and failed on someone else’s.</p>
+        <div class="metric-row"><div class="metric"><b>757,480</b><span>URLs, two datasets</span></div><div class="metric"><b>0.985</b><span>best AUC, same dataset</span></div><div class="metric"><b>0.38</b><span>lowest AUC, other dataset</span></div></div>
+        <dl>
+          <dt>Question</dt><dd>Do phishing detectors, and the explanations they give, still hold on a dataset they were not trained on?</dd>
+          <dt>Method</dt><dd>Took 34 features from each URL, trained a Random Forest on each dataset separately, and explained the results with SHAP, LIME and DiCE. Then tested each model on the other dataset.</dd>
+          <dt>Finding</dt><dd>AUC was <strong>0.985 and 0.975</strong> on the same dataset, but <strong>0.38 and 0.41</strong> across datasets, which is worse than guessing. The two models also relied on different features.</dd>
+          <dt>Limits</dt><dd>The models should not be used on new data without adapting them first. I compared against untuned XGBoost and LightGBM, and some of the LIME explanations were weak.</dd>
+        </dl>
+        <div class="skill-list"><span class="skill">Random Forest</span><span class="skill">SHAP</span><span class="skill">LIME</span><span class="skill">DiCE</span><span class="skill">Cross-dataset testing</span></div>
+      </article>
+
+      <article class="cs" id="fairness-gate">
+        <div class="cs-top"><span class="cs-kind">Independent study · 2026</span><span class="verdict v-info">Proof of concept</span></div>
+        <h3>Fairness Gate</h3>
+        <p class="lede">Bias checks that run as tests and block a release when they fail.</p>
+        <div class="metric-row"><div class="metric"><b>3</b><span>gates tested</span></div><div class="metric"><b>60</b><span>deleted tests went unnoticed</span></div><div class="metric"><b>13</b><span>gaps closed</span></div></div>
+        <dl>
+          <dt>Question</dt><dd>Can fairness be a pass or fail check in the release pipeline, and can we trust that check?</dd>
+          <dt>Method</dt><dd>Trained biased and unbiased hiring models on FairCVdb and wrote the fairness metrics as pytest tests. Then used mutation testing: put faults in the gate on purpose to see if the tests notice. Repeated it on a security gate and a compliance gate.</dd>
+          <dt>Finding</dt><dd><strong>None of 60</strong> deleted or emptied tests was caught, and <strong>13 surviving faults</strong> showed real gaps, which I closed with new tests.</dd>
+          <dt>Limits</dt><dd>FairCVdb profiles are synthetic, and I have only tried this on three gates.</dd>
+        </dl>
+        <div class="skill-list"><span class="skill">Mutation testing</span><span class="skill">Fairness metrics</span><span class="skill">Pytest</span><span class="skill">GitHub Actions</span></div>
+        <div class="cs-links"><a href="https://github.com/LovableLynx/bias-recruitment-testing" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+
+      <article class="cs" id="kane-fairness">
+        <div class="cs-top"><span class="cs-kind">Independent study · Nov 2026</span><span class="verdict v-fail">Unstable on names</span></div>
+        <h3>Auditing hiring tools from the outside</h3>
+        <p class="lede">Checks a hiring tool for bias using only its web page, with no access to the model.</p>
+        <div class="metric-row"><div class="metric"><b>1,600</b><span>CVs scored</span></div><div class="metric"><b>27%</b><span>of candidates changed by a name</span></div><div class="metric"><b>3</b><span>tools audited</span></div></div>
+        <dl>
+          <dt>Question</dt><dd>When a name change moves a hiring decision, is it bias, or does the tool react to any new name?</dd>
+          <dt>Method</dt><dd>Sent in identical CVs with only the name and pronouns changed. Added a <strong>placebo</strong>: a second name from the same group. Checked the method first on two tools I built, one biased on purpose and one fair, then used it on an open-source model I did not train.</dd>
+          <dt>Finding</dt><dd>It failed the biased tool and passed the fair one. On the open-source model, a name change alone changed the decision for <strong>27% of 100 candidates</strong> on realistic CVs. The gender effect seen on short CVs disappeared on long ones.</dd>
+          <dt>Limits</dt><dd>The CVs are synthetic, the three tools are demos I set up, and the browser audit used 10 candidates per tool.</dd>
+        </dl>
+        <div class="skill-list"><span class="skill">Correspondence testing</span><span class="skill">Placebo control</span><span class="skill">Bootstrap CIs</span><span class="skill">Permutation tests</span></div>
+        <div class="cs-links"><a href="https://github.com/LovableLynx/kane-fairness-auditor" target="_blank" rel="noopener">Code ↗</a><a href="https://kane-fairness-auditor.onrender.com" target="_blank" rel="noopener">Results ↗</a></div>
+      </article>
+
+      <article class="cs" id="sabi">
+        <div class="cs-top"><span class="cs-kind">Team lead · NAIC 2026</span><span class="verdict v-pass">Evaluated</span></div>
+        <h3>Sabi: a tutor that does not give the answer</h3>
+        <p class="lede">A version of N-ATLAS, fine-tuned to guide students instead of answering for them.</p>
+        <div class="metric-row"><div class="metric"><b>642</b><span>held-out examples</span></div><div class="metric"><b>32.2%</b><span>base model gave the answer</span></div><div class="metric"><b>2.1%</b><span>Sabi gave the answer</span></div></div>
+        <dl>
+          <dt>Question</dt><dd>Can fine-tuning teach a language model to hold back the answer and ask a guiding question?</dd>
+          <dt>Method</dt><dd>Trained a LoRA adapter on N-ATLAS for WAEC and JAMB subjects, then compared it with the base model using the same prompt and settings.</dd>
+          <dt>Finding</dt><dd>First replies that gave the answer away fell from <strong>32.2% to 2.1%</strong>. It asked a guiding question every time, against 15.3% for the base model.</dd>
+          <dt>Limits</dt><dd>It has not been tested with real students yet, so I can’t say it improves learning.</dd>
+        </dl>
+        <div class="skill-list"><span class="skill">LoRA fine-tuning</span><span class="skill">LLM evaluation</span><span class="skill">Hugging Face</span></div>
+        <div class="cs-links"><a href="https://github.com/LovableLynx/sabi" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/LovableLynx/Sabi-N-ATLaS-Tutor-LoRA-Powered-by-Awarri" target="_blank" rel="noopener">Model ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section style="margin-top:3.5rem;">
+    <div class="section-head"><div><div class="section-label">Tools</div><h2>Tools I use</h2></div><p>What I used in the studies above and in my testing work.</p></div>
+    <div class="tool-groups" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+      <div class="tool-group"><h3>Data and models</h3><div class="skill-list"><span class="skill">Python</span><span class="skill">pandas</span><span class="skill">NumPy</span><span class="skill">scikit-learn</span><span class="skill">XGBoost</span><span class="skill">LightGBM</span><span class="skill">LoRA</span><span class="skill">Hugging Face</span></div></div>
+      <div class="tool-group"><h3>Explaining and fairness</h3><div class="skill-list"><span class="skill">SHAP</span><span class="skill">LIME</span><span class="skill">DiCE</span><span class="skill">Fairlearn</span><span class="skill">Aequitas</span></div></div>
+      <div class="tool-group"><h3>Testing and evidence</h3><div class="skill-list"><span class="skill">Pytest</span><span class="skill">cosmic-ray</span><span class="skill">Playwright</span><span class="skill">Kane CLI</span><span class="skill">Postman</span><span class="skill">k6</span><span class="skill">GitHub Actions</span></div></div>
+      <div class="tool-group"><h3>Building and running</h3><div class="skill-list"><span class="skill">Google Colab</span><span class="skill">Gradio</span><span class="skill">Flask</span><span class="skill">Git</span><span class="skill">GitHub</span></div></div>
+    </div>
+  </section>
+
+  <section style="margin-top:3.5rem;">
+    <div class="section-head"><div><div class="section-label">Publications</div><h2>Published work</h2></div></div>
+    <div class="card">
+      <ul style="color:var(--muted); line-height:1.8; padding-left:1.1rem;">
+        <li>Olaoluwa, O. E., Fitria, J., <strong>Olowe, O. O.</strong>, Sirisha, U., &amp; Chidella, K. K. (2026). Prioritizing Sustainability Requirements in Public Sector Information Systems Using an Integrated AHP–Fuzzy TOPSIS Framework. <em>Journal of Sustainable Software Engineering and Information Systems</em>, 2(2), 144–166. <a href="https://doi.org/10.58723/jsseis.v2i2.262" target="_blank" rel="noopener">DOI ↗</a></li>
+        <li style="margin-top:.8rem;">Ademoroti, A., <strong>Olowe, O. O.</strong>, Afe, J. I., Afe, O. F., &amp; Ayoade, A. M. (2025). Diabetes Prediction Using Traditional Machine Learning Techniques. <em>Lead City University Postgraduate Multidisciplinary Serials</em>, 5(1), 590–606. <a href="https://journals.lcu.edu.ng/journals/lead-city-university-postgraduate-multidisciplinary-serials/volume/2025-1/article/diabetes-prediction-using-traditional-machine-learning-techniques" target="_blank" rel="noopener">Article ↗</a></li>
+      </ul>
+      <p style="color:var(--muted); line-height:1.8; margin-top:1.1rem;"><strong style="color:var(--ink);">In preparation:</strong> Olowe, O. <em>Mutation Testing Deployment-Gate Enforcement Logic Across Fairness, Security and Compliance Gates</em>. Manuscript in preparation. <a href="https://github.com/LovableLynx/bias-recruitment-testing" target="_blank" rel="noopener">Code and data ↗</a></p>
+    </div>
+  </section>
+
+  <section class="cta" style="margin-top:4.5rem;">
+    <h2>Supervising in this area?</h2>
+    <p>I’d like to hear about funded PhD positions on testing AI, AI fairness or AI security.</p>
+    <div class="btn-row">
+      <a href="mailto:oloweoluwadarasimi@gmail.com" class="btn btn-solid">Email me</a>
+      <a href="Oluwadarasimi_Olowe_Academic_CV.pdf" target="_blank" class="btn btn-outline">Academic CV</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Oluwadarasimi Olowe &middot; QA Engineer &middot; HNG14 QA Finalist &middot;
+  <a href="https://github.com/LovableLynx" target="_blank">GitHub</a> &middot;
+  <a href="https://www.linkedin.com/in/oluwadarasimiolowe" target="_blank">LinkedIn</a> &middot;
+  <a href="mailto:oloweoluwadarasimi@gmail.com">oloweoluwadarasimi@gmail.com</a></p>
+</footer>
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const menu = document.getElementById("nav-menu");
+  hamburger.addEventListener("click", function() { menu.classList.toggle("open"); });
+</script>
+<script src="scroll.js" defer></script>
+</body>
+</html>
